@@ -62,7 +62,7 @@ button:disabled,.action:not([href]):not(button){opacity:.44;cursor:default}
     <figure class="proof"><div class="sheet"><img id="preview" width="1200" height="1680" alt="出品签预览" hidden></div></figure>
   </div>
 </main>
-<script id="catalog" type="application/json">[{"id":"ethiopia-arbegona-hure-74158","title":"Arbegona Hure","name":"阿贝果娜 · 胡瑞"},{"id":"colombia-huila-boundary-sidra","title":"El Diviso · Sidra","name":"分界线庄园 · 希爪"},{"id":"panama-esmeralda-leon-4-0-3anb","title":"Esmeralda Geisha · León 4.0","name":"翡翠庄园 · 红标瑰夏 · 雄狮 4.0"},{"id":"panama-esmeralda-trapiche-2-0-3wb","title":"Esmeralda Geisha · Trapiche 2.0","name":"翡翠庄园 · 红标瑰夏 · 榨糖机 2.0"},{"id":"honduras-moka-sherry-barrel","title":"Honduras Sherry","name":"洪都拉斯 · 雪莉"},{"id":"colombia-inmaculada-geisha-anaerobic","title":"Inmaculada Geisha","name":"圣洁云雾庄园 · 瑰夏"},{"id":"kenya-anaerobic-natural-unidentified","title":"Kenya Natural","name":"肯尼亚 · 日晒（名称待补）"},{"id":"panama-kotowa-rio-cristal-pacamara","title":"Kotowa Rio Cristal · Pacamara","name":"卡托瓦 · 水晶河庄园 · 帕卡马拉"},{"id":"peru-shanghua-geisha-lot9526","title":"Peru Geisha · Lot 9526","name":"赏花庄园 · 瑰夏 · LOT9526"},{"id":"ethiopia-yirgacheffe-all-red-natural","title":"Yirgacheffe All Red","name":"耶加雪菲 · 全红果"}]</script>
+<script id="catalog" type="application/json">[{"id":"ethiopia-bensa-alo-hatessa","title":"Alo-Hatessa","name":"阿洛-哈德莎处理厂"},{"id":"ethiopia-arbegona-hure-74158","title":"Arbegona Hure","name":"阿贝果娜 · 胡瑞"},{"id":"peru-buena-vista-sl09-lot2","title":"Buena Vista · SL09 Lot 2","name":"美景庄园 · SL09 · LOT2"},{"id":"ethiopia-yirgacheffe-danche","title":"Danche","name":"丹奇处理站"},{"id":"colombia-huila-boundary-sidra","title":"El Diviso · Sidra","name":"分界线庄园 · 希爪"},{"id":"panama-esmeralda-leon-4-0-3anb","title":"Esmeralda Geisha · León 4.0","name":"翡翠庄园 · 红标瑰夏 · 雄狮 4.0"},{"id":"panama-esmeralda-trapiche-2-0-3wb","title":"Esmeralda Geisha · Trapiche 2.0","name":"翡翠庄园 · 红标瑰夏 · 榨糖机 2.0"},{"id":"panama-esmeralda-trapiche-2-1-2afb","title":"Esmeralda Geisha · Trapiche 2.1","name":"翡翠庄园 · 红标瑰夏 · 榨糖机 2.1"},{"id":"ethiopia-guji-gogogu","title":"Gogogu","name":"果果谷处理站"},{"id":"honduras-moka-sherry-barrel","title":"Honduras Sherry","name":"洪都拉斯 · 雪莉"},{"id":"colombia-inmaculada-geisha-anaerobic","title":"Inmaculada Geisha","name":"圣洁云雾庄园 · 瑰夏"},{"id":"jamaica-blue-mountain-no-1","title":"Jamaica Blue Mountain No. 1","name":"牙买加 · 蓝山1号"},{"id":"kenya-anaerobic-natural-unidentified","title":"Kenya Natural","name":"肯尼亚 · 日晒（名称待补）"},{"id":"panama-kotowa-rio-cristal-pacamara","title":"Kotowa Rio Cristal · Pacamara","name":"卡托瓦 · 水晶河庄园 · 帕卡马拉"},{"id":"peru-shanghua-geisha-lot9526","title":"Peru Geisha · Lot 9526","name":"赏花庄园 · 瑰夏 · LOT9526"},{"id":"ethiopia-yirgacheffe-all-red-natural","title":"Yirgacheffe All Red","name":"耶加雪菲 · 全红果"}]</script>
 <script>
 'use strict';
 const catalog = JSON.parse(document.querySelector('#catalog').textContent);
@@ -208,10 +208,10 @@ setInterval(rollover,60000);
 async function load() {
   el('retry').hidden=true;
   try {
-    const response=await fetch('./label-art.json');
+    const response=await fetch('./label-art.json?v=73a81b4e2931');
     if(!response.ok)throw Error('assets');
     art=await response.json();
-    if(!art.beans[select.value] || !art.poems.length)throw Error('missing label');
+    if(!art.poems.length || catalog.some(bean => !art.beans[bean.id]))throw Error('missing label');
     rotatePoem();select.disabled=false;el('shuffle').disabled=false;
     await render();
   } catch {
